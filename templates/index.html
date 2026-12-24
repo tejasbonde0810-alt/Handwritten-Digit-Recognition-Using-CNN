@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santa's Digit Lab | AI Digit Recognizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">🎄</span> Santa's Digit Lab</a>
+    <span class="season-pill">✦ Holiday AI Special ✦</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">🎅 A LITTLE CHRISTMAS MAGIC, A LOT OF AI</div>
+      <h1>Can you stump<br><span>Santa's AI?</span></h1>
+      <p>Draw any number from 0 to 9. Our little neural network will try to guess it!</p>
+    </section>
+
+    <section class="workspace">
+      <div class="draw-card">
+        <div class="card-heading">
+          <div><span class="step">01</span><h2>Draw your digit</h2></div>
+          <span class="hint">Use your mouse or finger</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="drawCanvas" width="280" height="280" aria-label="Drawing canvas"></canvas>
+          <span class="canvas-label">YOUR CANVAS</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="clearBtn" type="button">↻ Clear</button>
+          <button class="btn btn-primary" id="predictBtn" type="button">✨ Reveal my digit</button>
+        </div>
+        <p class="microcopy">Tip: Draw one large digit in the middle of the canvas.</p>
+      </div>
+
+      <div class="result-card">
+        <div class="card-heading">
+          <div><span class="step">02</span><h2>AI prediction</h2></div>
+          <span class="live-dot">MODEL ONLINE</span>
+        </div>
+        <div class="result-content" id="resultContent">
+          <div class="gift">🎁</div>
+          <h3>Your number is waiting...</h3>
+          <p>Make a drawing and let the AI take a guess.</p>
+        </div>
+        <div class="confidence-area" id="confidenceArea" hidden>
+          <div class="confidence-row"><span>Confidence score</span><strong id="confidenceText">0%</strong></div>
+          <div class="track"><div class="fill" id="confidenceFill"></div></div>
+          <p class="confidence-note">The model's confidence for its top prediction.</p>
+        </div>
+        <div class="festive-note"><span>❄</span> Powered by a CNN trained on MNIST <span>❄</span></div>
+      </div>
+    </section>
+    <footer>Made with ❤️, machine learning & a sprinkle of Christmas magic.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

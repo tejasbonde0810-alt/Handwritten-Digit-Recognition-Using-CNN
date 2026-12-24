@@ -1,0 +1,6 @@
+tf_test/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env

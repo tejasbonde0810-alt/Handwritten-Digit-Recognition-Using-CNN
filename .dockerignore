@@ -1,0 +1,10 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+tf_test
+venv
+.venv
+.env
+DEPLOY_AWS.md
+README.md
